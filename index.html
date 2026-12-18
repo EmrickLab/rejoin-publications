@@ -232,7 +232,6 @@ li.flash{animation:fl 1.6s ease}@keyframes fl{0%{background:var(--pane)}100%{bac
     <button data-v="p" aria-pressed="false">Preprints</button>
     <button data-v="u" aria-pressed="false">Hide preprints already published</button>
   </div>
-  <div class="chips" id="gr" role="group" aria-label="Grant" style="margin-top:8px"></div>
   <p id="count">Loading records…</p>
   <ul id="list"></ul>
 </div></section>
@@ -304,7 +303,6 @@ function hero(){
     return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="82" fill="var(--hem)" fill-opacity=".16" stroke="var(--hem)" stroke-width="1.5"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="var(--ink)">${w}</text>`}).join('');
   const yrs=[...new Set(D.map(r=>r.date.slice(0,4)))];
   document.getElementById('yr').insertAdjacentHTML('beforeend',yrs.map(v=>`<option>${v}</option>`).join(''));
-  document.getElementById('gr').innerHTML=`<button data-v="" aria-pressed="true">All teams</button>`+G.map(g=>`<button data-v="${g}" aria-pressed="false">${esc(tn(g))}</button>`).join('');
 }
 
 const svg=document.getElementById('tl'),tip=document.getElementById('tip');
@@ -339,7 +337,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p"]');
 
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value;render()});
 document.getElementById('yr').addEventListener('change',e=>{st.yr=e.target.value;render()});
-for(const id of['type','gr'])document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+for(const id of['type'])document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[id==='type'?'type':'g']=b.dataset.v;render()});
 
 addEventListener('claude:export',e=>e.detail.setRows('#list',filt().map(r=>({Date:r.date,Title:r.title,Authors:(r.authors||[]).join(', '),Journal:r.journal,Type:r.preprint?'Preprint':'Journal article',DOI:r.doi||'',PubMed:pm(r.pmid),Teams:(r.grants||[]).map(tn).join(', ')}))));
