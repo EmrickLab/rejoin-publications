@@ -1,0 +1,3 @@
+# PMIDs to leave off the site, one per line. Text after # is ignored.
+# Example:
+# 12345678  # off-topic paper that acknowledges a RE-JOIN award
