@@ -28,7 +28,7 @@ nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 nav b{font-weight:800;font-size:18px;margin-right:auto}
 nav a{color:#fff;text-decoration:none;font-weight:500;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
 </style>
-<nav><div class="wrap"><b>RE-JOIN Consortium</b><a href="#papers">Publications</a><a href="#about">About</a><a href="#org">Structure</a><a href="#grants">Grants</a></div></nav>
+<nav><div class="wrap"><b>RE-JOIN Consortium</b><a href="#papers">Publications</a><a href="#about">About</a><a href="#org">Structure</a></div></nav>
 
 <style>
 .hero{background:var(--pane)}
@@ -238,21 +238,6 @@ li.flash{animation:fl 1.6s ease}@keyframes fl{0%{background:var(--pane)}100%{bac
 </div></section>
 
 <style>
-.grants{background:var(--pane)}
-.gb{display:grid;gap:12px;margin-top:20px;max-width:820px}
-.gb div{display:grid;grid-template-columns:140px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:15px}
-.gb span{height:22px;border-radius:4px;background:var(--hem)}
-.gb b{font-variant-numeric:tabular-nums;text-align:right}
-.gb a{color:var(--ink);font-weight:700}
-.grants p{color:var(--mut);max-width:68ch}
-</style>
-<section class="band grants" id="grants"><div class="wrap">
-  <h2>Publications by team</h2>
-  <p>Papers that credit more than one award are counted under each. Each team is funded by one UC2 award; names link to the award on NIH RePORTER.</p>
-  <div class="gb" id="gbars"></div>
-</div></section>
-
-<style>
 footer{font-size:14px;color:var(--mut)}footer p{max-width:80ch;margin:0 0 8px}
 </style>
 <footer class="band"><div class="wrap">
@@ -320,8 +305,6 @@ function hero(){
   const yrs=[...new Set(D.map(r=>r.date.slice(0,4)))];
   document.getElementById('yr').insertAdjacentHTML('beforeend',yrs.map(v=>`<option>${v}</option>`).join(''));
   document.getElementById('gr').innerHTML=`<button data-v="" aria-pressed="true">All teams</button>`+G.map(g=>`<button data-v="${g}" aria-pressed="false">${esc(tn(g))}</button>`).join('');
-  const cnt=G.map(g=>[g,D.filter(r=>(r.grants||[]).includes(g)).length]),mx=Math.max(...cnt.map(c=>c[1]));
-  document.getElementById('gbars').innerHTML=cnt.sort((a,b)=>b[1]-a[1]).map(([g,n])=>`<div><a href="https://reporter.nih.gov/search/results?query=${g}">${esc(tn(g))}<small style="display:block;font-weight:400;color:var(--mut);font-size:13px">${g}</small></a><span style="width:${n/mx*100}%"></span><b>${n}</b></div>`).join('');
 }
 
 const svg=document.getElementById('tl'),tip=document.getElementById('tip');
